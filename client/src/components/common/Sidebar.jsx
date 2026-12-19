@@ -69,10 +69,10 @@ export function Sidebar({ isOpenMobile, onCloseMobile }) {
         <div className="p-3 border-t border-vettora-border space-y-2">
           <div className="px-3 py-2.5 rounded-lg bg-slate-50 border border-vettora-border/80">
             <p className="text-[11px] font-semibold text-vettora-navy">
-              Milestone 01 · Foundation
+              Vettora Platform · v1.0
             </p>
             <p className="text-[11px] text-vettora-slate mt-0.5">
-              Job management & recruiter workspace active.
+              AI-powered recruitment intelligence.
             </p>
           </div>
           <button

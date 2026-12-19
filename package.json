@@ -9,7 +9,9 @@
     "client": "npm --prefix client run dev",
     "server": "npm --prefix server run dev",
     "build": "npm --prefix client run build",
-    "install:all": "npm install && npm --prefix server install && npm --prefix client install"
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "seed:demo": "node server/src/scripts/seedDemo.js",
+    "reset:demo": "node server/src/scripts/seedDemo.js --reset"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"
