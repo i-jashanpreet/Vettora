@@ -25,5 +25,6 @@ npm-debug.log*
 .vscode/
 .idea/
 
-# Uploads
+# Uploads & Storage
 server/uploads/
+server/storage/

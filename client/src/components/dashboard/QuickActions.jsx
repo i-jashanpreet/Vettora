@@ -15,14 +15,14 @@ const ACTIONS = [
     description: 'Bulk import PDF & DOCX candidate resumes',
     to: '/screening',
     icon: Upload,
-    available: false,
+    available: true,
   },
   {
     title: 'Screen Candidates',
     description: 'Run AI evaluation against job criteria',
     to: '/screening',
     icon: FileSearch,
-    available: false,
+    available: true,
   },
   {
     title: 'Generate Job Description',

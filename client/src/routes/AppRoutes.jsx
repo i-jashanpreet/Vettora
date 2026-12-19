@@ -11,6 +11,7 @@ import { JobDetailsPage } from '../pages/Jobs/JobDetailsPage.jsx';
 import { EditJobPage } from '../pages/Jobs/EditJobPage.jsx';
 import { CandidatesPage } from '../pages/Candidates/CandidatesPage.jsx';
 import { ScreeningPage } from '../pages/Screening/ScreeningPage.jsx';
+import { CandidateDetailsPage } from '../pages/Screening/CandidateDetailsPage.jsx';
 import { GeneratorPage } from '../pages/Generator/GeneratorPage.jsx';
 import { SettingsPage } from '../pages/Settings/SettingsPage.jsx';
 
@@ -32,6 +33,10 @@ export function AppRoutes() {
             <Route path="/jobs/:id/edit" element={<EditJobPage />} />
             <Route path="/candidates" element={<CandidatesPage />} />
             <Route path="/screening" element={<ScreeningPage />} />
+            <Route
+              path="/screening/candidate/:candidateId"
+              element={<CandidateDetailsPage />}
+            />
             <Route path="/generator" element={<GeneratorPage />} />
             <Route path="/settings" element={<SettingsPage />} />
           </Route>

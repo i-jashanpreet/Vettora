@@ -1,9 +1,39 @@
 import mongoose from 'mongoose';
 
-/**
- * Foundational Candidate model prepared for Commit 02 (Resume Ingestion & Candidate Management).
- * Not exposed via API in Commit 01.
- */
+export const PARSING_STATUSES = ['pending', 'parsed', 'ocr_required', 'failed'];
+export const SCREENING_STATUSES = [
+  'pending',
+  'processing',
+  'completed',
+  'failed',
+  'manual_review',
+];
+export const RECRUITER_STATUSES = [
+  'pending_review',
+  'shortlisted',
+  'interview',
+  'rejected',
+  'hired',
+];
+
+const educationItemSchema = new mongoose.Schema(
+  {
+    degree: { type: String, trim: true, default: null },
+    institution: { type: String, trim: true, default: null },
+    year: { type: String, trim: true, default: null },
+  },
+  { _id: false }
+);
+
+const projectItemSchema = new mongoose.Schema(
+  {
+    name: { type: String, trim: true, default: null },
+    description: { type: String, trim: true, default: null },
+    technologies: { type: [String], default: [] },
+  },
+  { _id: false }
+);
+
 const candidateSchema = new mongoose.Schema(
   {
     jobId: {
@@ -12,56 +42,122 @@ const candidateSchema = new mongoose.Schema(
       required: true,
       index: true,
     },
-    name: {
+    fullName: {
       type: String,
-      required: true,
       trim: true,
+      default: null,
     },
     email: {
       type: String,
       lowercase: true,
       trim: true,
+      default: null,
     },
     phone: {
       type: String,
       trim: true,
+      default: null,
     },
-    source: {
-      type: String,
-      enum: ['direct', 'linkedin', 'referral', 'job_board', 'other'],
-      default: 'direct',
-    },
-    resumeFileName: {
+    location: {
       type: String,
       trim: true,
+      default: null,
     },
-    resumeText: {
+    education: {
+      type: [educationItemSchema],
+      default: [],
+    },
+    totalExperience: {
       type: String,
-      default: '',
+      trim: true,
+      default: null,
+    },
+    experienceYears: {
+      type: Number,
+      min: 0,
+      default: null,
     },
     skills: {
       type: [String],
       default: [],
     },
-    experienceYears: {
+    projects: {
+      type: [projectItemSchema],
+      default: [],
+    },
+    previousCompanies: {
+      type: [String],
+      default: [],
+    },
+    resumeFileName: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    resumeStoragePath: {
+      type: String,
+      required: true,
+      select: false,
+    },
+    resumeMimeType: {
+      type: String,
+      required: true,
+    },
+    resumeFileSize: {
       type: Number,
+      required: true,
       min: 0,
     },
-    stage: {
+    fileHash: {
       type: String,
-      enum: ['applied', 'screened', 'shortlisted', 'interview', 'rejected', 'hired'],
-      default: 'applied',
+      required: true,
+      index: true,
+    },
+    resumeText: {
+      type: String,
+      default: '',
+    },
+    parsingStatus: {
+      type: String,
+      enum: PARSING_STATUSES,
+      default: 'pending',
+    },
+    parsingError: {
+      type: String,
+      default: null,
+    },
+    screeningStatus: {
+      type: String,
+      enum: SCREENING_STATUSES,
+      default: 'pending',
+    },
+    recruiterStatus: {
+      type: String,
+      enum: RECRUITER_STATUSES,
+      default: 'pending_review',
     },
     uploadedBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
       required: true,
+      index: true,
     },
   },
   {
     timestamps: true,
+    toJSON: {
+      transform(_doc, ret) {
+        delete ret.resumeStoragePath;
+        delete ret.__v;
+        return ret;
+      },
+    },
   }
 );
+
+candidateSchema.index({ jobId: 1, fileHash: 1 }, { unique: true });
+candidateSchema.index({ jobId: 1, screeningStatus: 1 });
+candidateSchema.index({ uploadedBy: 1, createdAt: -1 });
 
 const Candidate = mongoose.model('Candidate', candidateSchema);
 export default Candidate;

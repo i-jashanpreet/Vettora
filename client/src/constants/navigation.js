@@ -30,7 +30,7 @@ export const SIDEBAR_NAV_ITEMS = [
     label: 'Resume Screening',
     to: '/screening',
     icon: FileSearch,
-    badge: 'Soon',
+    badge: null,
   },
   {
     label: 'AI Job Generator',
