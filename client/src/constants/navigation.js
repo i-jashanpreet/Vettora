@@ -24,7 +24,7 @@ export const SIDEBAR_NAV_ITEMS = [
     label: 'Candidates',
     to: '/candidates',
     icon: Users,
-    badge: 'Soon',
+    badge: null,
   },
   {
     label: 'Resume Screening',
@@ -36,7 +36,7 @@ export const SIDEBAR_NAV_ITEMS = [
     label: 'AI Job Generator',
     to: '/generator',
     icon: Sparkles,
-    badge: 'Soon',
+    badge: null,
   },
   {
     label: 'Settings',

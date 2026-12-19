@@ -25,7 +25,10 @@ export async function getDashboardStats(userId) {
     Job.find({ createdBy: userId }).sort({ createdAt: -1 }).limit(5),
     Candidate.countDocuments({ uploadedBy: userId }),
     Candidate.countDocuments({ uploadedBy: userId, recruiterStatus: 'shortlisted' }),
-    Candidate.countDocuments({ uploadedBy: userId, recruiterStatus: 'pending_review' }),
+    Candidate.countDocuments({
+      uploadedBy: userId,
+      recruiterStatus: { $in: ['new', 'under_review', 'pending_review'] },
+    }),
     Candidate.countDocuments({ uploadedBy: userId, screeningStatus: 'completed' }),
     Candidate.aggregate([
       { $match: { uploadedBy: userId } },
@@ -77,7 +80,7 @@ export async function getDashboardStats(userId) {
     recentJobs,
     capabilities: {
       candidateScreeningEnabled: true,
-      aiJobGeneratorEnabled: false,
+      aiJobGeneratorEnabled: true,
     },
   };
 }

@@ -4,6 +4,9 @@ import jobRoutes from './jobRoutes.js';
 import dashboardRoutes from './dashboardRoutes.js';
 import resumeRoutes from './resumeRoutes.js';
 import screeningRoutes from './screeningRoutes.js';
+import candidateRoutes from './candidateRoutes.js';
+import aiRoutes from './aiRoutes.js';
+import jobPostingRoutes from './jobPostingRoutes.js';
 
 const router = Router();
 
@@ -21,5 +24,8 @@ router.use('/jobs', jobRoutes);
 router.use('/dashboard', dashboardRoutes);
 router.use('/resumes', resumeRoutes);
 router.use('/screening', screeningRoutes);
+router.use('/candidates', candidateRoutes);
+router.use('/ai', aiRoutes);
+router.use('/job-postings', jobPostingRoutes);
 
 export default router;

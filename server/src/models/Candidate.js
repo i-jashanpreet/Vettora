@@ -9,12 +9,26 @@ export const SCREENING_STATUSES = [
   'manual_review',
 ];
 export const RECRUITER_STATUSES = [
-  'pending_review',
+  'new',
+  'under_review',
   'shortlisted',
   'interview',
-  'rejected',
+  'on_hold',
   'hired',
+  'archived',
+  'pending_review',
+  'rejected',
 ];
+
+const interviewQuestionSchema = new mongoose.Schema(
+  {
+    question: { type: String, trim: true, required: true },
+    category: { type: String, trim: true, required: true },
+    whyItMatters: { type: String, trim: true, default: '' },
+    strongAnswer: { type: String, trim: true, default: '' },
+  },
+  { _id: false }
+);
 
 const educationItemSchema = new mongoose.Schema(
   {
@@ -134,7 +148,11 @@ const candidateSchema = new mongoose.Schema(
     recruiterStatus: {
       type: String,
       enum: RECRUITER_STATUSES,
-      default: 'pending_review',
+      default: 'new',
+    },
+    interviewQuestions: {
+      type: [interviewQuestionSchema],
+      default: [],
     },
     uploadedBy: {
       type: mongoose.Schema.Types.ObjectId,

@@ -29,7 +29,7 @@ const ACTIONS = [
     description: 'Draft structured job posts with Gemini AI',
     to: '/generator',
     icon: Sparkles,
-    available: false,
+    available: true,
   },
 ];
 

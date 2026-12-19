@@ -8,6 +8,9 @@ export const ACTIVITY_TYPES = [
   'resumes_uploaded',
   'screening_completed',
   'candidate_shortlisted',
+  'candidate_status_updated',
+  'job_posting_created',
+  'job_posting_updated',
 ];
 
 const activitySchema = new mongoose.Schema(
@@ -38,7 +41,7 @@ const activitySchema = new mongoose.Schema(
     },
     entityType: {
       type: String,
-      enum: ['Job', 'Candidate', 'Evaluation'],
+      enum: ['Job', 'Candidate', 'Evaluation', 'JobPosting'],
     },
   },
   {
