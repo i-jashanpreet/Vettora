@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --vettora-navy: #101827;
+  --vettora-violet: #635bff;
+  --vettora-violet-hover: #5249e8;
+  --vettora-lavender: #eef0ff;
+  --vettora-white: #ffffff;
+  --vettora-surface: #f8fafc;
+  --vettora-slate: #64748b;
+  --vettora-border: #e2e8f0;
+  --vettora-success: #16a36a;
+  --vettora-warning: #f59e0b;
+  --vettora-error: #dc2626;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--vettora-navy);
+    background-color: var(--vettora-surface);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
